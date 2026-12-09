@@ -86,8 +86,20 @@ def fin_factor_cli(
     loop_n: Optional[int] = None,
     all_duration: Optional[str] = None,
     checkout: CheckoutOption = True,
+    openhands: bool = typer.Option(False, "--openhands", help="Run the factor experiment in one OpenHands conversation."),
+    brief: Optional[str] = typer.Option(None, help="Research brief for the OpenHands factor experiment."),
 ):
-    fin_factor(path=path, step_n=step_n, loop_n=loop_n, all_duration=all_duration, checkout=checkout)
+    if brief is not None and not openhands:
+        raise typer.BadParameter("--brief requires --openhands")
+    fin_factor(
+        path=path,
+        step_n=step_n,
+        loop_n=loop_n,
+        all_duration=all_duration,
+        checkout=checkout,
+        openhands=openhands,
+        brief=brief,
+    )
 
 
 @app.command(name="fin_model")

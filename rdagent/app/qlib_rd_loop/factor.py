@@ -35,6 +35,8 @@ def main(
     checkout: bool = True,
     checkout_path: Optional[str] = None,
     base_features_path: Optional[str] = None,
+    openhands: bool = False,
+    brief: Optional[str] = None,
     **kwargs,
 ):
     """
@@ -49,6 +51,20 @@ def main(
     """
     if not checkout_path is None:
         checkout = Path(checkout_path)
+
+    if openhands:
+        from rdagent.scenarios.qlib.openhands.experiment import run_experiment
+
+        if (
+            path is not None
+            or step_n is not None
+            or loop_n not in (None, 1)
+            or all_duration is not None
+            or base_features_path is not None
+        ):
+            raise ValueError("--openhands runs one complete experiment with the fixed Alpha20 baseline.")
+        run_experiment(brief)
+        return
 
     if path is None:
         factor_loop = FactorRDLoop(FACTOR_PROP_SETTING)

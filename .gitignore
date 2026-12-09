@@ -68,6 +68,8 @@ coverage.xml
 # Django stuff:
 *.log
 /log*/
+/official-deepseek-thinking-high-results/
+/quant-test-results/
 local_settings.py
 db.sqlite3
 db.sqlite3-journal
@@ -116,6 +118,7 @@ celerybeat.pid
 .env*
 *.env
 .venv
+.venv-openhands/
 ^env/
 venv/
 ENV/

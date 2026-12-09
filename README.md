@@ -1,3 +1,11 @@
+# Quan Project
+
+本项目基于 [Microsoft RD-Agent v1.0.0](https://github.com/microsoft/RD-Agent/tree/v1.0.0)，用于量化因子搜索和 Qlib 回测。上游文档见下文，许可证见 [LICENSE](LICENSE)。
+
+- [RD-Agent CLI](rdagent/app/cli.py) 提供 `fin_factor`、`fin_model` 和 `fin_quant`。
+- [OpenHands 因子研究指南](rdagent/scenarios/qlib/openhands/README.md) 介绍环境、行情数据、Qlib 容器配置，以及单 agent 和多 agent 的运行方式。
+- [Qlib 因子实验模板](rdagent/scenarios/qlib/experiment/factor_template/) 包含基线和组合因子的回测配置。
+
 <h4 align="center">
   <img src="docs/_static/logo.png" alt="RA-Agent logo" style="width:70%; ">
   

@@ -1,0 +1,20 @@
+model_list:
+  - model_name: rdagent-deepseek
+    litellm_params:
+      model: deepseek/deepseek-flash
+      api_key: os.environ/DEEPSEEK_API_KEY
+    model_info:
+      supports_function_calling: true
+      supports_vision: false
+  - model_name: rdagent-deepseek-max
+    litellm_params:
+      model: deepseek/deepseek-flash
+      api_key: os.environ/DEEPSEEK_API_KEY
+      extra_body:
+        reasoning_effort: max
+    model_info:
+      supports_function_calling: true
+      supports_vision: false
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
